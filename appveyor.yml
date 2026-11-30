@@ -26,11 +26,11 @@ init:
 clone_depth: 1
 
 cache:
-  - node_modules -> npm-shrinkwrap.json, appveyor.yml
+  - .npm-cache -> npm-shrinkwrap.json, appveyor.yml
 
 install:
   - ps: Install-Product node $env:nodejs_version
-  - npm ci --ignore-scripts
+  - npm ci --ignore-scripts --cache .npm-cache
 
 test_script:
   - node --version

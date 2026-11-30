@@ -14,22 +14,29 @@ blocks:
         commands:
           - checkout
           - sem-version node 24
-          - cache restore node-modules-$(checksum npm-shrinkwrap.json)
-          - npm ci --ignore-scripts
-          - cache store node-modules-$(checksum npm-shrinkwrap.json) node_modules
+          - cache restore npm-downloads-$(checksum npm-shrinkwrap.json)
+          - npm ci --ignore-scripts --cache .npm-cache
       secrets:
         - name: codecov.io
       jobs:
         - name: Lint
           commands:
+            - cache store npm-downloads-$(checksum npm-shrinkwrap.json) .npm-cache
             - npm run lint
 
         - name: Unit test and coverage
           commands:
             - npm test
             - npm run coverage
-            - curl -fsSL -O https://cli.codecov.io/v11.2.6/linux/codecov
-            - curl -fsSL -O https://cli.codecov.io/v11.2.6/linux/codecov.SHA256SUM
-            - sha256sum -c codecov.SHA256SUM
-            - chmod +x codecov
-            - ./codecov upload-process -t $CODECOV_TOKEN
+            - |
+              set -e
+              if curl -fsSL -O https://cli.codecov.io/v11.2.6/linux/codecov &&
+                 curl -fsSL -O https://cli.codecov.io/v11.2.6/linux/codecov.SHA256SUM; then
+                sha256sum -c codecov.SHA256SUM
+                chmod +x codecov
+                if ! ./codecov upload-process -t "$CODECOV_TOKEN"; then
+                  echo "WARNING: Codecov upload failed" >&2
+                fi
+              else
+                echo "WARNING: Could not download Codecov uploader" >&2
+              fi

@@ -36,3 +36,5 @@ node_modules
 
 tests/fixtures/*.json
 
+.DS_Store
+.vscode/
