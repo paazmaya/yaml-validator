@@ -1,0 +1,17 @@
+environment:
+  matrix:
+    - nodejs_version: "24"
+version: "{build}-{branch}"
+init:
+  - git config --global core.longpaths true
+clone_depth: 1
+matrix:
+  fast_finish: true
+cache:
+  - .npm-cache
+install:
+  - ps: Install-Product node 24
+  - npm ci
+test_script:
+  - npm test
+build: "off"

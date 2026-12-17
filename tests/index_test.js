@@ -10,6 +10,7 @@ import fs from 'node:fs';
 
 import tape from 'tape';
 import sinon from 'sinon';
+import yaml from 'js-yaml';
 
 import Validator from '../index.js';
 
@@ -98,7 +99,7 @@ tape('report() returns 0 if all files are valid', (test) => {
 
   // Failed to load the Yaml file "README.md"
   const validatorInstance = new Validator();
-  validatorInstance.validate(['appveyor.yml']);
+  validatorInstance.validate(['tests/fixtures/valid-structure.yml']);
 
   test.equal(validatorInstance.inValidFilesCount, 0);
   test.equal(validatorInstance.report(), 0);
@@ -119,7 +120,7 @@ tape('report() increments log length by one if no invalid files', (test) => {
   test.plan(2);
 
   const validatorInstance = new Validator();
-  validatorInstance.validate(['appveyor.yml']);
+  validatorInstance.validate(['tests/fixtures/valid-structure.yml']);
 
   test.equal(validatorInstance.logs.length, 0);
 
@@ -172,7 +173,7 @@ tape('Valid Structure', (test) => {
   };
 
   const validatorInstance = new Validator(options);
-  validatorInstance.validate(['appveyor.yml']);
+  validatorInstance.validate(['tests/fixtures/valid-structure.yml']);
 
   test.equal(validatorInstance.inValidFilesCount, 0);
 });
@@ -209,7 +210,7 @@ tape('Invalid Structure', (test) => {
   };
 
   const validatorInstance = new Validator(options);
-  validatorInstance.validate(['appveyor.yml']);
+  validatorInstance.validate(['tests/fixtures/valid-structure.yml']);
   test.equal(validatorInstance.inValidFilesCount, 1);
 });
 
@@ -253,8 +254,7 @@ tape('Optional Structure', (test) => {
   };
 
   const validatorInstance = new Validator(options);
-  validatorInstance.validate(['appveyor.yml']);
-  console.log(validatorInstance);
+  validatorInstance.validate(['tests/fixtures/valid-structure.yml']);
   test.equal(validatorInstance.inValidFilesCount, 0);
 });
 
@@ -266,9 +266,9 @@ tape('Test creation of JSON file from YAML structure', (test) => {
   };
 
   const validatorInstance = new Validator(options);
-  validatorInstance.validate(['appveyor.yml']);
+  validatorInstance.validate(['tests/fixtures/valid-structure.yml']);
 
-  fs.unlink('appveyor.json', function (err) {
+  fs.unlink('tests/fixtures/valid-structure.json', function (err) {
     if (err) {
       test.fail('Json file does not exist...');
     }
@@ -429,4 +429,26 @@ tape('Calls onWarning if empty yaml', (test) => {
   test.true(onWarning.calledOnceWithExactly(
     'File is empty', 'tests/fixtures/empty.yml'
   ));
+});
+
+tape('Reports parser failures without a line marker', (test) => {
+  test.plan(2);
+
+  const originalLoad = yaml.load;
+  yaml.load = () => {
+    throw new Error('parser failed');
+  };
+  const onWarning = sinon.spy();
+
+  try {
+    const validatorInstance = new Validator({ onWarning });
+    test.equal(validatorInstance.loadData('fixture.yml', 'data'), null);
+    test.true(onWarning.calledOnceWithExactly(
+      'Failed to load the Yaml file "fixture.yml:unknown"\nparser failed',
+      'fixture.yml'
+    ));
+  }
+  finally {
+    yaml.load = originalLoad;
+  }
 });

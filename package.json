@@ -11,7 +11,7 @@
   "scripts": {
     "test": "c8 --exclude tests --exclude types tape tests/*_test.js",
     "typings": "tsc",
-    "coverage": "c8 --exclude tests --exclude types report --reporter=text-lcov > coverage.lcov",
+    "coverage": "c8 report --check-coverage --lines 99 --reporter=text && c8 report --reporter=text-lcov > coverage.lcov",
     "lint": "oxlint"
   },
   "repository": {
