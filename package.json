@@ -46,7 +46,7 @@
   ],
   "dependencies": {
     "check-type": "0.4.11",
-    "js-yaml": "4.3.3",
+    "js-yaml": "5.6.0",
     "optionator": "0.9.4"
   },
   "devDependencies": {
