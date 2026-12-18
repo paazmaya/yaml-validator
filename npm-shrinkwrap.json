@@ -10,7 +10,7 @@
       "license": "MIT",
       "dependencies": {
         "check-type": "0.4.11",
-        "js-yaml": "4.3.3",
+        "js-yaml": "5.6.0",
         "optionator": "0.9.4"
       },
       "bin": {
@@ -801,9 +801,19 @@
       }
     },
     "node_modules/argparse": {
-      "version": "2.0.1",
-      "resolved": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
-      "integrity": "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="
+      "version": "3.0.4",
+      "resolved": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
+      "integrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/puzrin"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/nodeca"
+        }
+      ]
     },
     "node_modules/array-buffer-byte-length": {
       "version": "1.0.1",
@@ -2053,9 +2063,9 @@
       }
     },
     "node_modules/js-yaml": {
-      "version": "4.3.3",
-      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.3.tgz",
-      "integrity": "sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==",
+      "version": "5.6.0",
+      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.0.tgz",
+      "integrity": "sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==",
       "funding": [
         {
           "type": "github",
@@ -2067,10 +2077,10 @@
         }
       ],
       "dependencies": {
-        "argparse": "^2.0.1"
+        "argparse": "^3.0.3"
       },
       "bin": {
-        "js-yaml": "bin/js-yaml.js"
+        "js-yaml": "bin/js-yaml.mjs"
       }
     },
     "node_modules/levn": {
@@ -3603,9 +3613,9 @@
       "dev": true
     },
     "argparse": {
-      "version": "2.0.1",
-      "resolved": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
-      "integrity": "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="
+      "version": "3.0.4",
+      "resolved": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
+      "integrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA=="
     },
     "array-buffer-byte-length": {
       "version": "1.0.1",
@@ -4489,11 +4499,11 @@
       }
     },
     "js-yaml": {
-      "version": "4.3.3",
-      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.3.tgz",
-      "integrity": "sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==",
+      "version": "5.6.0",
+      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.0.tgz",
+      "integrity": "sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==",
       "requires": {
-        "argparse": "^2.0.1"
+        "argparse": "^3.0.3"
       }
     },
     "levn": {
