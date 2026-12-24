@@ -10,7 +10,7 @@
       "license": "MIT",
       "dependencies": {
         "check-type": "0.4.11",
-        "js-yaml": "5.6.0",
+        "js-yaml": "5.6.1",
         "optionator": "0.9.4"
       },
       "bin": {
@@ -2258,9 +2258,9 @@
       }
     },
     "node_modules/js-yaml": {
-      "version": "5.6.0",
-      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.0.tgz",
-      "integrity": "sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==",
+      "version": "5.6.1",
+      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.1.tgz",
+      "integrity": "sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==",
       "funding": [
         {
           "type": "github",
@@ -4986,9 +4986,9 @@
       }
     },
     "js-yaml": {
-      "version": "5.6.0",
-      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.0.tgz",
-      "integrity": "sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==",
+      "version": "5.6.1",
+      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.1.tgz",
+      "integrity": "sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==",
       "requires": {
         "argparse": "^3.0.3"
       }
