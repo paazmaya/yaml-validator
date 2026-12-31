@@ -1,23 +1,27 @@
 {
   "compilerOptions": {
-    "module": "es2020",
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "lib": [
-      "es2020"
+      "ES2022"
     ],
     "types": [
       "node"
     ],
-    "noImplicitAny": true,
-    "noImplicitThis": true,
-    "strictNullChecks": true,
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
     "declaration": true,
-    "emitDeclarationOnly": true,
-    "outDir": "types",
-    "allowJs": true,
-    "forceConsistentCasingInFileNames": true
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "forceConsistentCasingInFileNames": true,
+    "noEmitOnError": true
   },
   "include": [
-      "index.js"
+    "src/**/*.ts",
+    "types/**/*.d.ts"
   ]
 }

@@ -13,12 +13,22 @@ import path from 'node:path';
 
 import optionator from 'optionator';
 
-import YamlValidator from '../index.js';
+import YamlValidator from './index.js';
+import type { YamlValidatorOptions } from './index.js';
 
-/* import pkg from '../package.json' assert { type: 'json' };*/
+interface PackageMetadata {
+  name: string;
+  version: string;
+}
+
 const packageFile = new URL('../package.json', import.meta.url);
-const pkg = JSON.parse(fs.readFileSync(packageFile, 'utf8'));
+const packageContents = JSON.parse(fs.readFileSync(packageFile, 'utf8')) as unknown;
 
+if (!isPackageMetadata(packageContents)) {
+  throw new TypeError('Invalid package metadata');
+}
+
+const pkg = packageContents;
 const optsParser = optionator({
   prepend: `${pkg.name} [options] <files>`,
   append: `Version ${pkg.version}`,
@@ -56,8 +66,8 @@ let opts;
 try {
   opts = optsParser.parse(process.argv);
 }
-catch (error) {
-  console.error(error.message);
+catch (error: unknown) {
+  console.error(error instanceof Error ? error.message : String(error));
   console.log(optsParser.generateHelp());
   process.exit(1);
 }
@@ -78,11 +88,13 @@ if (opts._.length === 0) {
   process.exit(1);
 }
 
-const resolveFilepath = (input) => {
+const resolveFilepath = (input: string): string => {
   const output = path.resolve(input);
 
   try {
-    fs.accessSync(output);
+    if (!fs.statSync(output).isFile()) {
+      throw new Error('The input is not a file');
+    }
   }
   catch {
     console.error(`The file "${output}" does not exist`);
@@ -93,16 +105,20 @@ const resolveFilepath = (input) => {
 };
 
 const files = opts._.map(resolveFilepath);
-
-const options = {
-  writeJson: typeof opts.writeJson === 'boolean' ?
-    opts.writeJson :
-    false,
-  log: typeof opts.logFile === 'string' ?
-    opts.logFile :
-    false
+const options: YamlValidatorOptions = {
+  writeJson: typeof opts.writeJson === 'boolean' ? opts.writeJson : false,
+  log: typeof opts.logFile === 'string' ? opts.logFile : false
 };
-
 const validator = new YamlValidator(options);
+
 validator.validate(files);
 process.exitCode = validator.report();
+
+function isPackageMetadata(value: unknown): value is PackageMetadata {
+  return typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string' &&
+    'version' in value &&
+    typeof value.version === 'string';
+}

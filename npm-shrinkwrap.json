@@ -9,19 +9,15 @@
       "version": "5.1.0",
       "license": "MIT",
       "dependencies": {
-        "check-type": "0.4.11",
         "js-yaml": "5.6.1",
         "optionator": "0.9.4"
       },
       "bin": {
-        "yaml-validator": "bin/yaml-validator.js"
+        "yaml-validator": "dist/cli.js"
       },
       "devDependencies": {
         "@types/node": "26.6.12",
-        "c8": "12.0.0",
         "oxlint": "1.99.0",
-        "sinon": "21.0.2",
-        "tape": "5.11.0",
         "typescript": "7.1.2"
       },
       "engines": {
@@ -1041,18 +1037,6 @@
       },
       "funding": {
         "url": "https://github.com/sponsors/ljharb"
-      }
-    },
-    "node_modules/check-type": {
-      "version": "0.4.11",
-      "resolved": "https://registry.npmjs.org/check-type/-/check-type-0.4.11.tgz",
-      "integrity": "sha512-dtbWcp8jwTktDzqdOPPAKmgjQD0nrINuKrOu7bZPA3bCaEFJ00OMfFpsO6txy1y+09P9sp6tQq7T5ons/HcNYw==",
-      "license": "MIT",
-      "dependencies": {
-        "underscore": "1.6.0"
-      },
-      "engines": {
-        "node": ">=0.10"
       }
     },
     "node_modules/cliui": {
@@ -3376,11 +3360,6 @@
         "url": "https://github.com/sponsors/ljharb"
       }
     },
-    "node_modules/underscore": {
-      "version": "1.6.0",
-      "resolved": "https://registry.npmjs.org/underscore/-/underscore-1.6.0.tgz",
-      "integrity": "sha512-z4o1fvKUojIWh9XuaVLUDdf86RQiq13AC1dmHbTpoyuu+bquHms76v16CjycCbec87J7z0k//SiQVk0sMdFmpQ=="
-    },
     "node_modules/undici-types": {
       "version": "8.9.0",
       "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
@@ -4149,14 +4128,6 @@
       "requires": {
         "call-bind-apply-helpers": "^1.0.2",
         "get-intrinsic": "^1.3.0"
-      }
-    },
-    "check-type": {
-      "version": "0.4.11",
-      "resolved": "https://registry.npmjs.org/check-type/-/check-type-0.4.11.tgz",
-      "integrity": "sha512-dtbWcp8jwTktDzqdOPPAKmgjQD0nrINuKrOu7bZPA3bCaEFJ00OMfFpsO6txy1y+09P9sp6tQq7T5ons/HcNYw==",
-      "requires": {
-        "underscore": "1.6.0"
       }
     },
     "cliui": {
@@ -5764,11 +5735,6 @@
         "has-symbols": "^1.1.0",
         "which-boxed-primitive": "^1.1.1"
       }
-    },
-    "underscore": {
-      "version": "1.6.0",
-      "resolved": "https://registry.npmjs.org/underscore/-/underscore-1.6.0.tgz",
-      "integrity": "sha512-z4o1fvKUojIWh9XuaVLUDdf86RQiq13AC1dmHbTpoyuu+bquHms76v16CjycCbec87J7z0k//SiQVk0sMdFmpQ=="
     },
     "undici-types": {
       "version": "8.9.0",

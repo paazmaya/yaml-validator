@@ -5,9 +5,23 @@ It follows the guidance from https://keepachangelog.com/en/1.0.0/.
 
 ## Unreleased
 
+- Convert the runtime and CLI from JSDoc-annotated JavaScript to strict
+  TypeScript ESM, compiled to JavaScript, declarations, declaration maps, and
+  source maps under `dist`
+- Replace `check-type` with local type guards and validate malformed public
+  inputs explicitly
+- Keep empty YAML, parser errors, warnings, structure validation, log output,
+  and JSON conversion behavior covered by the test suite
+- Replace Tape/Sinon with TypeScript `node:test` coverage; 22 tests and 100%
+  line coverage are enforced
+- Add explicit package exports and executable `dist/cli.js` packaging
+- Add repeatable Node.js, Bun, and Deno API/CLI probes to the existing CI job,
+  reusing its checkout, dependency installation, and build
+- Ignore generated `dist` in source control while keeping it in npm tarballs;
+  packaging requires an explicit `npm run build` because `.npmrc` disables
+  lifecycle scripts
 - Migrate linting from ESLint to Oxlint with nursery rules enabled
 - Remove ESLint, eslint-config-paazmaya, and related dependencies
-
 - Minimum supported Node.js version lifted from `18.12.0` to `24.12.0`
 
 ## `v5.1.0` (2023-08-07)

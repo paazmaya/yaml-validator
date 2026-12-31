@@ -2,17 +2,30 @@
   "name": "yaml-validator",
   "version": "5.1.0",
   "description": "Validate Yaml files and enforce a given structure",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "type": "module",
-  "types": "types",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "bin": {
-    "yaml-validator": "bin/yaml-validator.js"
+    "yaml-validator": "./dist/cli.js"
   },
   "scripts": {
-    "test": "c8 --exclude tests --exclude types tape tests/*_test.js",
-    "typings": "tsc",
-    "coverage": "c8 report --check-coverage --lines 99 --reporter=text && c8 report --reporter=text-lcov > coverage.lcov",
-    "lint": "oxlint"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "prepack": "npm run build",
+    "test": "npm run build && node --experimental-strip-types --test tests/*.test.ts",
+    "coverage": "npm run build && node --experimental-strip-types --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-lines=99 --test tests/*.test.ts",
+    "lint": "oxlint",
+    "probe:node": "node scripts/probe-runtimes.mjs node",
+    "probe:bun": "node scripts/probe-runtimes.mjs bun",
+    "probe:deno": "node scripts/probe-runtimes.mjs deno",
+    "probe:runtimes": "npm run probe:node && npm run probe:bun && npm run probe:deno"
   },
   "repository": {
     "type": "git",
@@ -39,22 +52,15 @@
     "schema"
   ],
   "files": [
-    "bin",
-    "types",
-    "index.js",
-    "npm-shrinkwrap.json"
+    "dist"
   ],
   "dependencies": {
-    "check-type": "0.4.11",
     "js-yaml": "5.6.1",
     "optionator": "0.9.4"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "c8": "12.0.0",
-    "sinon": "21.0.2",
-    "tape": "5.11.0",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "oxlint": "1.99.0"
   }
 }

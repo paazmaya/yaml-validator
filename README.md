@@ -8,8 +8,8 @@
 [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=paazmaya_yaml-validator&metric=code_smells)](https://sonarcloud.io/dashboard?id=paazmaya_yaml-validator)
 
 [Yaml](https://yaml.org/) files are parsed via [`js-yaml`](https://github.com/nodeca/js-yaml)
-and the structure defined in the configuration options is enforced with
-[`check-type`](https://github.com/alistairjcbrown/check-type).
+and the structure defined in the configuration options is enforced with explicit
+recursive type guards.
 
 ## Getting Started
 
@@ -33,7 +33,7 @@ npm install --global yaml-validator
 Usage as a part of a Node.js script:
 
 ```js
-const YamlValidator = require("yaml-validator");
+import YamlValidator from "yaml-validator";
 
 // Default options
 const options = {
@@ -66,7 +66,7 @@ yaml-validator [options] <files>
   -w, --write-json       Write the contents of the Yaml file to a JSON file next to it
   -l, --log-file String  Log file where errors are written
 
-Version 5.0.0
+Version 5.1.0
 ```
 
 When used from the command line, the process exits with the number of invalid files.
@@ -115,9 +115,20 @@ Write the given Yaml file as pretty printed JSON in the same path, just by chang
 
 Please note that any existing JSON files will be cruelly overwritten.
 
-## Typescript Support
+## TypeScript support
 
-`YamlValidator` ships with its own typing definition in the library, no need to use `@types`.
+`YamlValidator` is written in strict TypeScript and ships declarations and
+source maps with the compiled ESM in `dist`. No separate `@types` package is
+needed.
+
+The package entry point and types target `dist/index.js` and `dist/index.d.ts`.
+To verify the production output locally:
+
+```sh
+npm run typecheck
+npm run build
+node dist/cli.js --version
+```
 
 ## Examples
 
@@ -184,15 +195,49 @@ const options = {
 
 [Also there is a blog post about "45 Github Issues Dos and Don’ts"](https://davidwalsh.name/45-github-issues-dos-donts).
 
-Linting is done with [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) and can be executed with `npm run lint`.
-There should be no errors appearing after any JavaScript file changes.
+The project source is strict TypeScript ESM. The following commands perform the
+main checks without global tooling:
 
-Please note that any features or changed will not be merged without working unit tests.
+```sh
+npm run typecheck
+npm run build
+npm run lint
+npm test
+npm run coverage
+```
 
-Unit tests are written with [`tape`](https://github.com/substack/tape) and can be executed with `npm test`.
-Code coverage is inspected with [`c8`](https://github.com/bcoe/c8) and
-can be executed with `npm run coverage` after running `npm test`.
-Please make sure it is over 90% at all times.
+Unit and CLI tests are TypeScript tests using the Node.js `node:test` runner.
+They execute the source through Node.js type stripping and the emitted CLI from
+`dist`. Coverage uses Node's built-in coverage support and enforces at least 99%
+line coverage. After `npm run build`, `npm pack --dry-run` can be used to inspect
+the published package; production packages contain only the compiled `dist`
+runtime files in addition to npm's standard package metadata and documentation.
+The generated `dist` directory is ignored by source control and must be rebuilt
+before an explicit package operation with `npm run build`. The npm allowlist
+and `.npmignore` ensure that built files are included in the tarball while
+source and test files remain excluded.
+
+The emitted API and CLI are release-tested on Node.js 24.12+, Bun 1.4.5+,
+and Deno 2.9.10+. Run the local matrix with `npm run probe:runtimes`.
+Deno probes require read permission for package metadata and input YAML files.
+
+## Releasing
+
+The repository configuration uses `ignore-scripts=true`, so install and publish
+lifecycle scripts are disabled. Before publishing:
+
+1. Update the package version and this changelog.
+2. Run `npm ci --ignore-scripts`, `npm run typecheck`, `npm run lint`,
+   `npm test`, `npm run coverage`, and `npm run probe:runtimes`.
+3. Run `npm run build` explicitly, then create a tarball with
+   `npm pack --pack-destination <temporary-directory>`.
+4. Inspect the tarball and verify that `dist/index.js`, `dist/index.d.ts`, and
+   the executable `dist/cli.js` are present.
+5. Publish from that verified state with `npm publish --ignore-scripts`.
+
+`prepack` is available as a safeguard only when lifecycle scripts are explicitly
+enabled. With this repository's npm configuration, do not rely on it to build
+the release artifact.
 
 ## Version History
 

@@ -19,15 +19,17 @@ blocks:
       secrets:
         - name: codecov.io
       jobs:
-        - name: Lint
+        - name: Lint, test, coverage, and runtime compatibility
           commands:
             - cache store npm-downloads-$(checksum npm-shrinkwrap.json) .npm-cache
+            - npm install --global --ignore-scripts=false bun@1.4.5 deno@2.9.10
             - npm run lint
-
-        - name: Unit test and coverage
-          commands:
+            - npm run typecheck
             - npm test
             - npm run coverage
+            - npm run probe:node
+            - npm run probe:bun
+            - npm run probe:deno
             - |
               set -e
               if curl -fsSL -O https://cli.codecov.io/v11.2.6/linux/codecov &&
